@@ -63,7 +63,7 @@ function jalankanStep4() {
 // =========================================================================
 // STEP 5: Async/Await Flow
 // =========================================================================
-async function jalankanStep5() {
+function jalankanStep5() {
   console.log("\n=== Step 5: Async/Await Flow ===");
   async function test() {
     console.log("1");
@@ -71,10 +71,10 @@ async function jalankanStep5() {
     console.log("2");
   }
   console.log("3");
-  await test();
+  test(); // Sesuai instruksi asli lab (tanpa await)
   console.log("4");
-  // Ekspektasi Output: 3 -> 1 -> 2 -> 4
-  // Penjelasan Singkat: Kata kunci 'await' pada fungsi utama memaksa alur untuk menunggu seluruh proses internal async fungsi test() selesai secara sekuensial.
+  // Ekspektasi Output: 3 -> 1 -> 4 -> 2
+  // Penjelasan Singkat: Kata kunci 'await' di dalam fungsi menunda sisa kode di dalam fungsi tersebut (angka 2) ke antrean Microtask, sehingga kode sinkronus luar (angka 4) jalan duluan.
 }
 
 // =========================================================================
@@ -106,8 +106,8 @@ async function main() {
   await jeda(10);
   jalankanStep4();
   await jeda(10);
-  await jalankanStep5();
-  await jeda(10);
+  jalankanStep5();
+  await jeda(10); // Menunggu 10ms di sini agar angka "2" tercetak sebelum Step 6 dimulai
   jalankanStep6();
 }
 
